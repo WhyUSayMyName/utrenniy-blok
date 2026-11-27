@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Утренний блок № 0</title>
+<style>
+@page { size: A4; margin: 0; }
+:root{
+  --paper:#EFEDE6; --ink:#141414; --grey:#6B6964; --rule:#9E9B93; --hair:#C9C6BE; --red:#A8322A; --box:#E5E2DA;
+  --display:"Old Standard TT","PT Serif",serif;
+  --body:"Literata","PT Serif",serif;
+  --cond:"PT Sans Narrow","PT Sans",sans-serif;
+  --mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--body);font-size:8.9pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact;hyphens:auto}
+.sheet{width:210mm;height:297mm;padding:10mm 11mm 9mm;position:relative;overflow:hidden;page-break-after:always;background:var(--paper);display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto}
+p{margin:0 0 .55em;text-align:justify}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:700;text-wrap:balance;hyphens:none;break-after:avoid}
+.kick{font-family:var(--cond);font-weight:700;font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.cap{font-family:var(--cond);font-size:7.6pt;color:var(--grey);letter-spacing:.02em;line-height:1.3}
+.src{font-family:var(--cond);font-size:7.4pt;color:var(--grey);font-style:normal;letter-spacing:.03em}
+.why{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:4px 0 5px;margin:6px 0;font-size:8.4pt;column-span:all}
+.why b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:7.6pt;color:var(--red);margin-right:4px}
+code{font-family:var(--mono);font-size:.86em}
+
+/* folio for inner pages */
+.folio{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:3px;font-family:var(--cond);font-size:8pt;letter-spacing:.1em;text-transform:uppercase}
+.folio .t{font-family:var(--display);font-weight:700;font-size:12pt;letter-spacing:0;text-transform:none}
+.banner{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--ink);padding:7px 0 4px;margin-bottom:6px}
+.banner h2{font-size:22pt;line-height:1}
+.banner span{font-family:var(--display);font-style:italic;color:var(--grey);font-size:10.5pt}
+
+/* MASTHEAD */
+.masthead{display:grid;grid-template-columns:31mm 1fr 31mm;align-items:center;gap:4mm;padding-bottom:2mm}
+.ear{border:1px solid var(--ink);padding:5px 6px;font-family:var(--cond);font-size:7.8pt;line-height:1.3;text-align:center}
+.ear b{display:block;font-family:var(--display);font-size:12pt;line-height:1.1;margin:1px 0}
+.ear .red{color:var(--red)}
+.title{text-align:center}
+.title .over{font-family:var(--cond);font-size:7.6pt;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.title h1{font-size:46pt;white-space:nowrap;hyphens:none;line-height:.95;letter-spacing:-.5px;margin:1mm 0 0}
+.title .motto{font-family:var(--display);font-style:italic;font-size:10pt;color:var(--grey);margin-top:1mm}
+.dateline{display:flex;justify-content:space-between;border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:2px 0;font-family:var(--cond);font-size:8.2pt;letter-spacing:.08em;text-transform:uppercase}
+.weather{font-size:8.3pt;border-bottom:1px solid var(--ink);padding:3px 0 4px;color:var(--ink)}
+.weather b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;font-size:7.6pt;color:var(--red);margin-right:4px}
+
+/* LEAD */
+.lead{padding-top:4mm}
+.lead h2{font-size:30pt;line-height:1.02;margin:1mm 0 2mm;letter-spacing:-.3px}
+.lead .deck{font-family:var(--display);font-style:italic;font-size:12.5pt;line-height:1.25;color:#2a2a2a;margin-bottom:3mm;max-width:150mm}
+.leadgrid{display:grid;grid-template-columns:1fr 70mm;gap:5mm;border-top:1px solid var(--rule);padding-top:3mm}
+.cols2{columns:2;column-gap:5mm;column-rule:.5px solid var(--hair)}
+.cols3{columns:3;column-gap:4.5mm;column-rule:.5px solid var(--hair)}
+.dropcap::first-letter{font-family:var(--display);font-weight:700;float:left;font-size:34pt;line-height:.8;padding:3px 4px 0 0;color:var(--red)}
+.side{border-left:1px solid var(--ink);padding-left:4mm}
+.side img{width:100%;display:block;margin:2mm 0 1mm}
+.side h4{font-size:12pt;line-height:1.1;margin-top:1mm}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink);margin-top:3mm}
+.figs div{padding:4px 4px 5px 0;border-bottom:.5px solid var(--hair)}
+.figs .n{font-family:var(--display);font-weight:700;font-size:15pt;line-height:1.05}
+.figs .l{font-family:var(--cond);font-size:7.6pt;color:var(--grey);line-height:1.2}
+
+/* index strip */
+.index{margin-top:auto;border-top:3px double var(--ink);padding-top:2.5mm;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.index div{padding:0 3mm;border-left:.5px solid var(--rule)}
+.index div:first-child{border-left:0;padding-left:0}
+.index .pg{font-family:var(--display);font-weight:700;font-size:20pt;line-height:1;color:var(--red)}
+.index h4{font-size:10pt;line-height:1.15;margin:1mm 0}
+.index p{font-size:7.9pt;line-height:1.3;text-align:left;margin:0}
+
+/* items */
+.item{break-inside:avoid;margin-bottom:3.2mm;padding-bottom:2.6mm;border-bottom:.5px solid var(--hair)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:12.2pt;line-height:1.1;margin:.6mm 0 1.4mm}
+.item.big h3{font-size:15pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.two>section{min-width:0}
+.two>section+section{border-left:1px solid var(--ink);padding-left:6mm}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:1mm;margin-bottom:2.5mm}
+.sechead h2{font-size:17pt}
+.chartbox{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:2mm 0 1.5mm;margin:2mm 0 4mm}
+.chartbox h4{font-size:12.5pt}
+.chartbox img{width:100%;display:block;margin-top:1mm}
+
+/* features */
+.feat h3{font-size:19pt;line-height:1.05;margin:1mm 0 1.5mm}
+.feat .by{font-family:var(--cond);font-size:7.8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:.5px solid var(--hair);padding-bottom:1.5mm;margin-bottom:2.5mm}
+.feat .read{font-family:var(--cond);font-weight:700;font-size:8pt;letter-spacing:.06em;color:var(--red);word-break:break-all}
+.diagram{border:1px solid var(--ink);background:var(--box);padding:2.5mm 3mm;margin:3mm 0}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram .cap{margin-top:1mm}
+.pull{font-family:var(--display);font-style:italic;font-size:13pt;line-height:1.2;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:2mm 0;margin:2mm 0 3mm;text-align:center;column-span:all}
+
+/* likbez */
+.likbez{border:2px solid var(--ink);background:var(--box);padding:3.5mm 4.5mm 3mm;margin-top:4mm}
+.likbez .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:1.5mm;margin-bottom:2.5mm}
+.likbez h2{font-size:18pt;line-height:1.05}
+.likbez pre{font-family:var(--mono);font-size:6.9pt;line-height:1.45;background:var(--paper);border:.5px solid var(--rule);padding:2mm 2.5mm;margin:1.5mm 0 2.5mm;white-space:pre}
+.likbez h4{font-size:10.5pt;margin:1.5mm 0 1mm}
+.likbez ol{margin:0;padding-left:4mm}
+.likbez li{margin-bottom:1mm}
+.foot{margin-top:auto;border-top:3px double var(--ink);padding-top:2mm;display:grid;grid-template-columns:1fr;gap:6mm;font-size:7pt;line-height:1.3}
+.foot h4{font-size:9pt;margin-bottom:1mm}
+.foot ul{margin:0;padding:0;list-style:none}
+.foot .srcs{columns:3;column-gap:5mm}
+.foot li{break-inside:avoid;margin-bottom:.8mm;font-family:var(--cond);font-size:7.2pt;word-break:break-all}
+.foot li b{font-weight:700;word-break:normal}
+.colophon{text-align:center;font-family:var(--cond);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:2mm}
+.pageno{position:absolute;bottom:4mm;left:0;right:0;text-align:center;font-family:var(--cond);font-size:7.5pt;color:var(--grey);letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- ===================== СТРАНИЦА 1 ===================== -->
+<div class="sheet">
+  <header class="masthead">
+    <div class="ear">Выпуск<b class="red">№ 0</b>пробный · 4 полосы</div>
+    <div class="title">
+      <div class="over">Газета для одного читателя</div>
+      <h1>Утренний блок</h1>
+      <div class="motto">Всё, что случилось на цепочках, пока ты спал</div>
+    </div>
+    <div class="ear">Финализировано<b>в 7:30</b>по UTC+4</div>
+  </header>
+  <div class="dateline"><span>Пятница, 27 ноября 2026</span><span>Безопасность · DeFi · Мосты · RWA · ЦФА</span><span>Цена: один кофе</span></div>
+  <div class="weather"><b>Погода на рынке</b>В выходные биткоин проваливался к $55 тыс., минимуму с 2024 года, и к понедельнику вернулся выше $60 тыс. BNB утром 27 ноября около $566, за 30 дней минус четверть.</div>
+
+  <article class="lead">
+    <div class="kick">Главное за сутки</div>
+    <h2>Binance открыла вывод через четыре недели после кражи на $6,3 млрд</h2>
+    <div class="deck">Клиентов биржа рассчитала из своих денег. Но почти два миллиарда в нативных BTC и ETH заморозить нельзя, и они продолжают уходить через мосты.</div>
+    <div class="leadgrid">
+      <div class="cols2">
+        <p class="dropcap">26 ноября Binance сняла последние ограничения на вывод, введённые после атаки 29 октября. Это крупнейшая кража криптовалюты в истории, ФБР связывает её с Северной Кореей. Депозиты всё это время оставались открытыми, часть сетей пока стоит на обслуживании.</p>
+        <p>Ущерб биржа закрыла собственными средствами: корпоративным казначейством, фондом SAFU и излишком страхового фонда фьючерсов, всего около $6,34 млрд. Украденные токены докупались на рынке и через OTC-площадки, поэтому балансы клиентов, по словам биржи, полностью обеспечены.</p>
+        <p>Эмитенты стейблкоинов и партнёры заморозили или перехватили порядка $2,6–2,85 млрд, но вернули пока лишь около $32 млн. 23 ноября прокуратура США подала гражданский иск о конфискации более $1,1 млрд в USDC.</p>
+        <p>Нативные активы так не остановить. На адресах атакующих остаётся примерно 18 350 BTC и 462 000 ETH, около $1,9 млрд. Только 26 ноября Onchain Lens зафиксировал очередной перевод на $35,5 млн в эфире через кросс-чейн сервисы. Как именно устроены эти маршруты, разбираем в статье дня на третьей полосе.</p>
+        <div class="why"><b>Почему это тебе</b>Наглядная граница заморозки: централизованный стейблкоин эмитент остановить может, нативный актив нет. И отмывание снова идёт через кросс-чейн инфраструктуру, которую ты разбираешь в курсе по мостам.</div>
+        <p class="src">Coinpaprika, Particle, Cryptonomist</p>
+      </div>
+      <aside class="side">
+        <div class="kick">В графике</div>
+        <h4>Куда делись шесть миллиардов</h4>
+        <img src="chart_binance.svg" alt="Распределение средств после взлома Binance">
+        <div class="cap">Черта внутри полосы заморозки отмечает нижнюю оценку, $2,6 млрд. Данные на 26–27 ноября.</div>
+        <div class="figs">
+          <div><div class="n">29.10</div><div class="l">дата атаки</div></div>
+          <div><div class="n">4 недели</div><div class="l">вывод был ограничен</div></div>
+          <div><div class="n">18 350 BTC</div><div class="l">ещё у атакующих</div></div>
+          <div><div class="n">462 000 ETH</div><div class="l">ещё у атакующих</div></div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <nav class="index">
+    <div><div class="pg">2</div><h4>Безопасность и мосты</h4><p>Atoshi потерял прокси вместе с ключом деплоера, угон хешрейта через поддельные маршруты, хроника взломов ноября.</p></div>
+    <div><div class="pg">3</div><h4>Статьи дня</h4><p>Как сторонняя библиотека сдала ключи Chainflip. Семь маршрутов, по которым КНДР выводит украденное.</p></div>
+    <div><div class="pg">4</div><h4>Токенизация и Россия</h4><p>Cardano отказался покупать медь. СПБ Биржа запускает крипту к рублю с 1 декабря.</p></div>
+    <div><div class="pg">4</div><h4>Ликбез № 1</h4><p>EIP-1967: где прокси хранит адрес реализации и почему слот вычисляют с «минус единицей».</p></div>
+  </nav>
+  <div class="pageno">— 1 —</div>
+</div>
+
+<!-- ===================== СТРАНИЦА 2 ===================== -->
+<div class="sheet">
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 0 · 27 ноября 2026</span><span>Полоса 2</span></div>
+  <div class="banner"><h2>Безопасность и мосты</h2><span>что сломалось и почему</span></div>
+
+  <div class="chartbox">
+    <div class="kick">Хроника</div>
+    <h4>Ноябрь в DeFi: двенадцать взломов и их причины</h4>
+    <img src="chart_hacks.svg" alt="Потери от взломов DeFi в ноябре 2026 по протоколам">
+    <div class="cap">Потери с 1 по 21 ноября 2026, млн долларов. Без централизованных бирж (Binance, Mercado Bitcoin, BitMart). Цвет показывает класс корневой причины по классификации DeFiLlama; Chainflip по оценке Halborn.</div>
+  </div>
+
+  <div class="two">
+    <section>
+      <div class="sechead"><h2>Безопасность контрактов</h2><span class="kick">3 заметки</span></div>
+      <div class="item big">
+        <div class="kick">Прокси</div>
+        <h3>Atoshi: украденный ключ деплоера и подменённая логика</h3>
+        <p>27 ноября Blockaid заметил атаку на мобильный проект Atoshi. С помощью скомпрометированного ключа атакующий провёл апгрейд прокси, заменил логику роутера и вывел весь баланс контракта: 201 млн ATOS, около 22% обращения. Продал их всего примерно за $60 тыс., токен упал на 92%.</p>
+        <p>Ошибок в Solidity здесь не нужно: право апгрейда висело на одном ключе. Подробнее в «Ликбезе» на четвёртой полосе.</p>
+        <p class="src">Crypto Times, Blockaid</p>
+      </div>
+      <div class="item">
+        <div class="kick">Экономика протокола</div>
+        <h3>VelocityDEX: самоликвидации на 150 парах кошельков</h3>
+        <p>Перп-биржа на Solana потеряла около $12,3 тыс. из страхового фонда за 43 минуты. Атакующий гонял парные кошельки так, что ликвидации раз за разом оплачивались из фонда. Основное хранилище на $2 млн не задето, торги уже возобновлены. Проверка для перпов: кто платит, когда ликвидатор и ликвидируемый одно лицо.</p>
+        <p class="src">Crypto Briefing</p>
+      </div>
+      <div class="item">
+        <div class="kick">Сеть</div>
+        <h3>Хешрейт биткоина угоняли через поддельные маршруты</h3>
+        <p>Атакующие перехватывали соединения майнеров с пулом на сетевом уровне и сдавали их шары от своего аккаунта. В начале ноября утекало меньше 175 PH/s, к 20 ноября уже 1,9 EH/s. Braiins советует переходить на шифрованные соединения, а именно их и даёт Stratum V2.</p>
+        <p class="src">Analytics Insight</p>
+      </div>
+    </section>
+    <section>
+      <div class="sechead"><h2>DeFi и мосты</h2><span class="kick">3 заметки</span></div>
+      <div class="item big">
+        <div class="kick">Повтор сообщений</div>
+        <h3>Ankr: пять поддельных квитанций на одно событие</h3>
+        <p>9 ноября мост Ankr на Ethereum принял пять поддельных квитанций о выводе, ссылавшихся на одно и то же событие. Потери около $0,3 млн, источники расходятся в оценке от $292 до $304 тыс. Классика жанра: сообщение проверяется, а защиты от его повторного использования нет.</p>
+        <p class="src">DeFiLlama, RootData</p>
+      </div>
+      <div class="item">
+        <div class="kick">Фронтенд</div>
+        <h3>Across: контракты целы, домен нет</h3>
+        <p>10 ноября злоумышленники социальной инженерией получили доступ к аккаунту Across у регистратора Namecheap и перенаправили пользователей на вредоносный сайт. Протокол просил не пользоваться приложением: безупречные контракты не спасают, если транзакцию подписывают на чужом сайте.</p>
+        <p class="src">DeFiLlama, RootData</p>
+      </div>
+      <div class="item">
+        <div class="kick">Мониторинг</div>
+        <h3>SOON остановил мост svmBNB через три часа</h3>
+        <p>31 октября около 11:00 UTC на мосту пошли аномальные выводы. Фонд заметил их в 14:00 и закрыл мост. Три часа на обнаружение для моста это вечность: хороший повод спросить на аудите про лимиты вывода за период и автоматическую паузу.</p>
+        <p class="src">Chaincatcher</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===================== СТРАНИЦА 3 ===================== -->
+<div class="sheet">
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 0 · 27 ноября 2026</span><span>Полоса 3</span></div>
+  <div class="banner"><h2>Статьи дня</h2><span>две на чашку кофе</span></div>
+
+  <div class="two">
+    <article class="feat">
+      <div class="kick">Разбор взлома</div>
+      <h3>Как сторонняя библиотека сдала ключи валидаторов Chainflip</h3>
+      <div class="by">Halborn · 25 ноября 2026 · около $12,6 млн</div>
+      <p class="dropcap">Chainflip, протокол кросс-чейн свопов, потерял около $12,6 млн в BTC, ETH, USDC и USDT. Подписи хранилищ у него пороговые: из 150 валидаторов транзакцию должна одобрить сотня. На бумаге это сильная защита: чтобы украсть деньги, нужно скомпрометировать две трети сети.</p>
+      <p>На практике хватило одной общей зависимости. Атакующий добрался до долей ключей через уязвимость в сторонней сетевой библиотеке, которой узлы валидаторов связываются между собой. 21 ноября свежепополненный кошелёк вызвал <code>Vault.transferBatch</code>: транзакция прошла проверку подписи и одним вызовом опустошила хранилище на Ethereum примерно на $4,86 млн. Средства ушли в Tornado Cash за девять минут, протокол перевёл всё в безопасный режим.</p>
+      <div class="pull">Порог t-из-n защищает от взлома отдельных узлов, но не от уязвимости, которая есть у всех узлов сразу.</div>
+      <p>Это второй инцидент протокола за пару месяцев. В сентябре к уже одобренным валидаторами транзакциям дописывали мемо, а система принимала их за новые инструкции свопа: тогда ушло около 737 тыс. USDT за шесть транзакций. Команда предложила атакующему вернуть 90% до 23 ноября и оставить себе 10% как баунти.</p>
+      <div class="why"><b>Что взять себе</b>Аудит контракта хранилища этот класс атак не покажет. В модели угроз для MPC и пороговых схем отдельной строкой нужны общие зависимости узлов: сетевой стек, библиотеки подписи, сборка.</div>
+      <div class="read">Читать: halborn.com/blog/post/explained-the-chainflip-hack-november-2026</div>
+    </article>
+
+    <article class="feat">
+      <div class="kick">On-chain форензика</div>
+      <h3>Семь маршрутов, по которым КНДР выводит украденное</h3>
+      <div class="by">TokenPost · 26 ноября 2026 · более $600 млн</div>
+      <p class="dropcap">Аналитик Specter нанёс на карту семь маршрутов, связанных с северокорейскими группами, общим объёмом более $600 млн. Почти все комбинируют одни и те же кирпичи: THORChain, Tornado Cash и инфраструктуру LayerZero. Часть цепочек заканчивается переводом в USDD на Tron, часть уходит на китайские OTC-площадки.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 340 150" font-family="PT Sans Narrow" font-size="10">
+          <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker>
+          <marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A8322A"/></marker></defs>
+          <rect x="4" y="52" width="78" height="44" fill="#141414"/>
+          <text x="43" y="70" fill="#EFEDE6" text-anchor="middle" font-weight="bold">Украденные</text>
+          <text x="43" y="83" fill="#EFEDE6" text-anchor="middle" font-weight="bold">ETH и токены</text>
+          <g fill="#EFEDE6" stroke="#141414">
+            <rect x="128" y="10" width="86" height="34"/><rect x="128" y="58" width="86" height="34"/><rect x="128" y="106" width="86" height="34"/>
+            <rect x="256" y="34" width="80" height="34"/><rect x="256" y="84" width="80" height="34"/>
+          </g>
+          <g fill="#141414" text-anchor="middle">
+            <text x="171" y="25" font-weight="bold">THORChain</text><text x="171" y="37" fill="#6B6964">ETH → BTC</text>
+            <text x="171" y="73" font-weight="bold">Tornado Cash</text><text x="171" y="85" fill="#6B6964">миксер</text>
+            <text x="171" y="121" font-weight="bold">LayerZero</text><text x="171" y="133" fill="#6B6964">кросс-чейн</text>
+            <text x="296" y="49" font-weight="bold">USDD на Tron</text><text x="296" y="61" fill="#6B6964">стейблкоин</text>
+            <text x="296" y="99" font-weight="bold">Китайские OTC</text><text x="296" y="111" fill="#6B6964">выход в фиат</text>
+          </g>
+          <g stroke="#141414" fill="none" stroke-width="1.1">
+            <path d="M82,66 L126,30" stroke="#A8322A" stroke-width="2" marker-end="url(#r)"/>
+            <path d="M82,74 L126,75" marker-end="url(#a)"/>
+            <path d="M82,84 L126,120" marker-end="url(#a)"/>
+            <path d="M214,27 L254,47" marker-end="url(#a)"/><path d="M214,75 L254,55" marker-end="url(#a)"/>
+            <path d="M214,80 L254,98" marker-end="url(#a)"/><path d="M214,123 L254,104" marker-end="url(#a)"/>
+          </g>
+          <text x="104" y="38" fill="#A8322A" font-size="9" font-weight="bold" text-anchor="middle" transform="rotate(-38 104 38)">$483 млн</text>
+        </svg>
+        <div class="cap">Упрощённая схема маршрутов по карте Specter. Красным выделен крупнейший поток: эфир с Binance, конвертированный в биткоин через THORChain.</div>
+      </div>
+      <p>Крупнейший поток связан с Binance: около $483 млн в эфире ушло через THORChain в биткоин двумя волнами, 17 и 20 ноября. На той же карте видны 25 700 ETH, отправленные в Tornado после взлома Drift, и движение средств Kelp DAO через инфраструктуру LayerZero.</p>
+      <div class="why"><b>Что взять себе</b>Повторяющийся набор сервисов делает маршруты предсказуемыми. Готовая учебная задача: пройти одну из цепочек самому по эксплореру и сверить с картой аналитика.</div>
+      <div class="read">Читать: tokenpost.com/news/technology/63072</div>
+    </article>
+  </div>
+  <footer class="foot" style="grid-template-columns:1fr">
+    <div>
+      <h4>Источники выпуска</h4>
+      <ul class="srcs">
+        <li><b>Binance:</b> coinpaprika.com/news/binance-reopens-withdrawals-63-billion-hack</li>
+        <li><b>$1,9 млрд:</b> particle.news (Binance hacker moves $35.5M)</li>
+        <li><b>Atoshi:</b> cryptotimes.io/2026/11/27/atoshi-hack</li>
+        <li><b>VelocityDEX:</b> cryptobriefing.com/velocitydex-resumes-trading-insurance-fund-bug</li>
+        <li><b>Хешрейт:</b> analyticsinsight.net (Bitcoin mining hijack 1.9 EH/s)</li>
+        <li><b>Хроника, Ankr, Across:</b> defillama.com/hacks</li>
+        <li><b>SOON:</b> rootdata.com/news/810757</li>
+        <li><b>Chainflip:</b> halborn.com/blog/post/explained-the-chainflip-hack-november-2026</li>
+        <li><b>Маршруты КНДР:</b> tokenpost.com/news/technology/63072</li>
+        <li><b>Cardano:</b> kucoin.com/news/flash/cardano-holders-reject-5m-copper-tokenization-proposal</li>
+        <li><b>Сырьё $7 млрд:</b> Bitfinex via kucoin.com/news/flash</li>
+        <li><b>СПБ Биржа:</b> vedomosti.ru/investments/news/2026/11/27/1416167-spb-birzha</li>
+        <li><b>Цифровой рубль:</b> amic.ru; cbr.ru (планы на 2027)</li>
+        <li><b>Рынок:</b> finance.mail.ru (события недели)</li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== СТРАНИЦА 4 ===================== -->
+<div class="sheet">
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 0 · 27 ноября 2026</span><span>Полоса 4</span></div>
+  <div class="banner"><h2>Токенизация и Россия</h2><span>реальные активы и родной регулятор</span></div>
+
+  <div class="two">
+    <section>
+      <div class="sechead"><h2>RWA и токенизация</h2><span class="kick">2 заметки</span></div>
+      <div class="item">
+        <div class="kick">Медь</div>
+        <h3>Cardano отказался покупать медь из казны</h3>
+        <p>Сообщество отклонило предложение потратить 22 млн ADA на медь класса A биржи COMEX через Toto Finance. Под металл выпустили бы токены CuTT, один токен на фунт, держали 18–24 месяца и распродали к 36-му. На саму медь шли только около двух третей суммы, остальное на операционные расходы. Поддержка составила примерно полпроцента: голосующих смутили хранение и комиссии.</p>
+        <p class="src">ME News, AMBCrypto</p>
+      </div>
+      <div class="item">
+        <div class="kick">Рынок</div>
+        <h3>Токенизированное сырьё перевалило за $7 млрд</h3>
+        <p>По отчёту Bitfinex, рынок вырос почти на 600% с начала 2025 года. Золото по-прежнему доминирует, на Tether Gold около 40%. Дальше фокус, по их мнению, сместится к промышленному сырью вроде меди и нефти, а главной задачей станет инфраструктура: залог, расчёты, подтверждение резервов.</p>
+        <p class="src">Bitfinex</p>
+      </div>
+    </section>
+    <section>
+      <div class="sechead"><h2>Россия: ЦФА и рубль</h2><span class="kick">2 заметки</span></div>
+      <div class="item">
+        <div class="kick">Биржа</div>
+        <h3>СПБ Биржа запускает крипту к рублю с 1 декабря</h3>
+        <p>На споте будут биткоин, эфир и USDT в парах с рублём, TRX и USDC только для квалифицированных инвесторов. 27 ноября ЦБ внёс биржу в реестр цифровых депозитариев. На первом этапе брокеры получат инфраструктуру для тестирования операций.</p>
+        <p class="src">Ведомости</p>
+      </div>
+      <div class="item">
+        <div class="kick">Цифровой рубль</div>
+        <h3>300 тысяч кошельков и офлайн-платежи в 2027</h3>
+        <p>К 10 ноября россияне открыли более 300 тыс. кошельков, хотя ЦБ ждал около 60 тыс. к концу года. В планах регулятора на 2027 год есть отдельный офлайн-кошелёк для платежей без связи: пилот минимум с двумя банками, технический релиз в ноябре 2027.</p>
+        <p class="src">ИА Амител, Банк России</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="likbez">
+    <div class="top">
+      <div><div class="kick">Ликбез · одна вещь в день</div><h2>Где прокси хранит адрес реализации: EIP-1967</h2></div>
+      <div class="src">№ 1 · контракты · 4 минуты</div>
+    </div>
+    <div class="cols3">
+      <p>Прокси перенаправляет каждый вызов через <code>delegatecall</code> в контракт-реализацию. Код при этом исполняется в хранилище прокси, поэтому адрес реализации нельзя положить в слот 0: реализация пишет туда свою первую переменную, и они затрут друг друга.</p>
+      <p>EIP-1967 решает это договорённостью: адрес лежит в слоте, вычисленном из хеша строки, минус единица.</p>
+<pre>keccak256(
+ "eip1967.proxy.implementation")
+   - 1
+= 0x360894a13ba1a3210667c828
+    492db98dca3e2076cc3735a9
+    20a3ca505d382bbc</pre>
+      <h4>Зачем «минус один»</h4>
+      <p>Слоты маппингов и динамических массивов тоже получаются из keccak256. Вычитание единицы даёт значение без известного прообраза под хешем, так что никакая переменная реализации случайно в этот слот не попадёт. Слот админа устроен так же: <code>0xb531…6103</code>.</p>
+      <div class="diagram" style="break-inside:avoid">
+        <svg viewBox="0 0 200 150" font-family="PT Sans Narrow" font-size="9.5">
+          <defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker>
+          <marker id="rr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A8322A"/></marker></defs>
+          <rect x="4" y="8" width="60" height="22" fill="none" stroke="#141414"/><text x="34" y="23" text-anchor="middle">Пользователь</text>
+          <rect x="4" y="54" width="90" height="46" fill="#141414"/>
+          <text x="49" y="69" fill="#EFEDE6" text-anchor="middle" font-weight="bold">Прокси</text>
+          <text x="49" y="82" fill="#EFEDE6" text-anchor="middle" font-size="8">слот 0x3608…2bbc</text>
+          <text x="49" y="93" fill="#EFEDE6" text-anchor="middle" font-size="8">= адрес реализации</text>
+          <rect x="124" y="8" width="72" height="30" fill="#EFEDE6" stroke="#141414"/><text x="160" y="21" text-anchor="middle" font-weight="bold">Реализация v1</text><text x="160" y="32" text-anchor="middle" fill="#6B6964" font-size="8">честная логика</text>
+          <rect x="124" y="108" width="72" height="30" fill="#EFEDE6" stroke="#A8322A" stroke-dasharray="3 2"/><text x="160" y="121" text-anchor="middle" font-weight="bold" fill="#A8322A">Чужая логика</text><text x="160" y="132" text-anchor="middle" fill="#A8322A" font-size="8">после upgradeTo</text>
+          <path d="M34,30 L34,52" stroke="#141414" marker-end="url(#b)"/>
+          <path d="M94,64 L122,28" stroke="#141414" marker-end="url(#b)"/><text x="113" y="54" font-size="8" fill="#6B6964">delegatecall</text>
+          <path d="M94,92 L122,118" stroke="#A8322A" stroke-dasharray="3 2" marker-end="url(#rr)"/>
+          <text x="4" y="122" font-size="8" fill="#A8322A">ключ админа утёк →</text><text x="4" y="133" font-size="8" fill="#A8322A">слот переписан</text>
+        </svg>
+        <div class="cap">Кто управляет одним слотом, тот управляет всем контрактом.</div>
+      </div>
+      <h4>Связь с Atoshi</h4>
+      <p>Функция апгрейда меняет одно значение в этом слоте, и с этого момента все вызовы исполняют новый код с полным доступом к балансам прокси. У Atoshi право апгрейда висело на ключе деплоера.</p>
+      <h4>Что проверять на аудите</h4>
+      <ol>
+        <li>Кто вызывает апгрейд: EOA, мультисиг, таймлок или губернанс.</li>
+        <li>Есть ли задержка между объявлением и исполнением, чтобы пользователи успели выйти.</li>
+        <li>Следит ли мониторинг за событием <code>Upgraded(address)</code>.</li>
+        <li>Для UUPS: защищён ли <code>_authorizeUpgrade</code>, инициализирована ли реализация.</li>
+      </ol>
+      <p style="margin-top:1.5mm">Быстрая проверка любого прокси: <code>cast storage &lt;proxy&gt; 0x3608…2bbc</code>.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <h4>Ранее в «Ликбезе»</h4>
+      <ul><li><b>№ 1</b> · EIP-1967: слоты прокси (сегодня)</li></ul>
+    </div>
+  </footer>
+  <div class="colophon">— 4 — · Утренний блок · собрано Claude · пересказы своими словами, оригиналы по ссылкам</div>
+</div>
+
+</body>
+</html>
