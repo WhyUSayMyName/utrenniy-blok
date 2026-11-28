@@ -28,8 +28,8 @@ ax.set_xlim(0,7.6); ax.set_xticks([0,2,4,6]); ax.set_xlabel("млрд долла
 style(ax); fig.tight_layout(pad=.2); fig.savefig("chart_binance.svg",transparent=True)
 
 # 2. Хроника взломов ноября
-data=[("Chainflip",12.6,"k"),("Kava Lend",3.7,"l"),("Arcus Perps",2.23,"l"),("ACryptoS",.665,"m"),("Initia",.615,"k"),
-("TENDRIL",.55,"l"),("Sovryn Dex",.539,"u"),("Premia V3",.437,"l"),("Ankr Bridge",.3045,"m"),("Edel",.3,"u"),("Rujira",.2,"l"),("LiquidCore",.137,"k")]
+data=[("Chainflip",12.6,"k"),("Arcus Perps",2.23,"l"),("ACryptoS",.665,"m"),("Initia",.615,"k"),
+("TENDRIL",.55,"l"),("Sovryn Dex",.539,"u"),("Premia V3",.437,"l"),("Ankr Bridge",.3045,"m"),("Rujira",.2,"l")]
 cmap={"l":INK,"k":RED,"m":GREY,"u":LIGHT}
 fig,ax=plt.subplots(figsize=(7.4,2.05))
 names=[d[0] for d in data][::-1]; v=[d[1] for d in data][::-1]; c=[cmap[d[2]] for d in data][::-1]
