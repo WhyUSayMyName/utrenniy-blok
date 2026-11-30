@@ -7,66 +7,40 @@ for f in glob.glob("/root/.fonts/*.ttf")+glob.glob(os.path.expanduser("~/.fonts/
 plt.rcParams["svg.fonttype"]="none"
 plt.rcParams["font.family"]="PT Sans Narrow"
 INK="#141414"; RED="#A8322A"; GREY="#8C8A84"; LIGHT="#C9C6BE"
-def style(ax):
-    for s in ["top","right","left"]: ax.spines[s].set_visible(False)
-    ax.spines["bottom"].set_color(INK); ax.tick_params(colors=INK,labelsize=9,length=0)
-    ax.xaxis.grid(True,color=LIGHT,linewidth=.6,linestyle=(0,(2,2))); ax.set_axisbelow(True)
 
-# 1. Lead: цена операций до и после переоценки газа (замеры EELS, README ethereum/glamsterdam-gas-invariants)
-ops=["Запись в пустой слот","Перевод ETH на пустой адрес","CREATE на пустой адрес","EIP-7702, пустой аккаунт","Код, газ за байт"]
-old=[22100,25000,32000,25000,200]
-new=[110020,183600,195600,235606,1530]
-fig,ax=plt.subplots(figsize=(3.3,2.45))
-import numpy as np
-y=np.arange(len(ops))[::-1]
-h=.34
-ax.barh(y+h/2,old,height=h,color=LIGHT,label="Osaka (сейчас)")
-ax.barh(y-h/2,new,height=h,color=RED,label="Amsterdam")
-for yi,o,n in zip(y,old,new):
-    ax.text(o*1.12,yi+h/2,f"{o:,}".replace(","," "),va="center",fontsize=8,color=INK)
-    ax.text(n*1.12,yi-h/2,f"{n:,}".replace(","," "),va="center",fontsize=8,color=INK,fontweight="bold")
-ax.set_xscale("log"); ax.set_xlim(100,2e6)
-ax.set_xticks([100,1000,10000,100000]); ax.set_xticklabels(["100","1 тыс.","10 тыс.","100 тыс."])
-ax.minorticks_off()
-ax.set_yticks(y); ax.set_yticklabels(ops,fontsize=8.5)
-ax.set_xlabel("газ, логарифмическая шкала",fontsize=8,color=GREY)
-ax.legend(loc="lower right",frameon=False,fontsize=8,bbox_to_anchor=(1.0,0.0))
-style(ax); fig.tight_layout(pad=.2); fig.savefig("chart_gas.svg",transparent=True)
+# 1. Lead: хронология атаки на K3 Capital, 18 ноября 2026, UTC (rekt.news, 25 ноября)
+ev=[("12:14","деплой контракта атакующего",0),
+    ("12:25","первый вывод",1),
+    ("12:26","подключился MEV-бот",1),
+    ("12:32","выведено 99,9% (7,5 мин)",2),
+    ("13:05","пауза K3",0),
+    ("13:24","war room с SEAL 911",0),
+    ("13:59","Liquity: V2 не затронута",0)]
+fig,ax=plt.subplots(figsize=(3.3,2.3))
+n=len(ev); ax.set_ylim(n-.4,-.6); ax.set_xlim(0,10)
+ax.plot([1.2,1.2],[0,n-1],color=INK,lw=1)
+for i,(t,l,k) in enumerate(ev):
+    c=RED if k==2 else INK
+    ax.plot(1.2,i,"o",ms=5 if k<2 else 7,color=c if k else "white",mec=c,zorder=3)
+    ax.text(.2,i,t,ha="left",va="center",fontsize=8.5,color=c,fontweight="bold" if k==2 else "normal")
+    ax.text(1.9,i,l,ha="left",va="center",fontsize=8.5,color=c,fontweight="bold" if k==2 else "normal")
+ax.axis("off"); fig.tight_layout(pad=.2); fig.savefig("chart_k3.svg",transparent=True)
 
-# 2. Хроника Glamsterdam
-import datetime as dt
-D=dt.date
-fig,ax=plt.subplots(figsize=(7.4,1.8))
-ax.set_xlim(D(2026,9,28),D(2027,6,5)); ax.set_ylim(-2.1,2.3)
-ax.axhline(0,color=INK,lw=1.2)
-past=[(D(2026,10,6),"6 окт. Форк на Sepolia,\nлимит газа около 200 млн",1.0),
-      (D(2026,10,22),"22 окт. ChainSecurity: Hoodi отложен,\nнайдено 13 примеров",-1.0),
-      (D(2026,11,19),"19 нояб. Созвон ACD:\nвозможен сдвиг на май",1.0)]
-plan=[(D(2026,12,15),"сер. дек. Hoodi (план);\nфиксы у 3 проектов",-1.0),
-      (D(2027,1,10),"10 янв. срок у\nостальных проектов",1.0),
-      (D(2027,1,15),"сер. янв. самый ранний\nмейннет",-1.55)]
-for d,t,l in past:
-    ax.plot([d,d],[0,l*.75],color=INK,lw=.8); ax.plot(d,0,"o",color=INK,ms=5)
-    ax.text(d,l*.8,t,ha="left" if l>0 else "left",va="bottom" if l>0 else "top",fontsize=8,color=INK)
-for d,t,l in plan:
-    ax.plot([d,d],[0,l*.75],color=RED,lw=.8); ax.plot(d,0,"o",mfc="white",mec=RED,ms=5)
-    ax.text(d,l*.8 if l>0 else l*.62,t,ha="left",va="bottom" if l>0 else "top",fontsize=8,color=RED)
-ax.axvspan(D(2027,2,20),D(2027,3,10),ymin=.42,ymax=.58,color=GREY,alpha=.55,lw=0)
-ax.text(D(2027,2,18),.2,"кон. фев. – нач. мар.:\nесли решат в январе",ha="left",va="bottom",fontsize=8,color=INK)
-ax.axvspan(D(2027,4,1),D(2027,5,31),ymin=.42,ymax=.58,color=RED,alpha=.8,lw=0)
-ax.text(D(2027,4,1),-.45,"апр. – май 2027:\nесли менять спецификацию",ha="left",va="top",fontsize=8,color=RED)
-ax.set_yticks([])
-import matplotlib.dates as md
-ax.xaxis.set_major_locator(md.MonthLocator()); ax.xaxis.set_major_formatter(md.DateFormatter("%b"))
-mon={"Oct":"окт","Nov":"ноя","Dec":"дек","Jan":"янв","Feb":"фев","Mar":"мар","Apr":"апр","May":"май","Jun":"июн","Sep":"сен"}
-ax.set_xticklabels([mon.get(t.get_text(),t.get_text()) for t in ax.get_xticklabels()]) if False else None
+# 2. Полоса 2: три ноябрьских взлома EVM по корневой причине
+items=[("Lighter","повторный nonce в подписи: ключ вычислен\n(разбор rekt 23 нояб.)",10.39,INK),
+       ("Pots Money (IBS)","чеканка привилегированным аккаунтом\n(29 нояб.)",5.71,RED),
+       ("K3 Capital (sBOLD)","логика контракта: нет проверки списания\n(атака 18 нояб., разбор 25 нояб.)",3.43,GREY)]
+fig,ax=plt.subplots(figsize=(7.4,1.3))
+y=[2,1,0]
+for yi,(n,r,v,c) in zip(y,items):
+    ax.barh(yi,v,height=.55,color=c)
+    ax.text(v+.15,yi,f"${v:.2f} млн".replace(".",","),va="center",fontsize=9.5,fontweight="bold",color=INK)
+    ax.text(13.5,yi,r,va="center",fontsize=8,color=INK)
+ax.set_yticks(y); ax.set_yticklabels([i[0] for i in items],fontsize=9.5)
+ax.set_xlim(0,22); ax.set_xticks([0,2,4,6,8,10]); ax.set_xticklabels(["0","2","4","6","8","10"])
 for s in ["top","right","left"]: ax.spines[s].set_visible(False)
-ax.spines["bottom"].set_visible(False)
-ax.tick_params(colors=INK,labelsize=8.5,length=0,pad=2)
-ax.xaxis.set_ticks_position("bottom")
-fig.tight_layout(pad=.2)
-fig.canvas.draw()
-labs=[t.get_text() for t in ax.get_xticklabels()]
-ax.set_xticklabels([mon.get(l,l) for l in labs])
-fig.savefig("chart_timeline.svg",transparent=True)
+ax.spines["bottom"].set_color(INK); ax.spines["bottom"].set_bounds(0,10)
+ax.tick_params(colors=INK,labelsize=8.5,length=0)
+ax.set_xlabel("потери, млн долларов",fontsize=8,color=GREY,loc="left")
+fig.tight_layout(pad=.2); fig.savefig("chart_causes.svg",transparent=True)
 print("ok")

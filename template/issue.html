@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Утренний блок № 2</title>
+<title>Утренний блок № 3</title>
 <style>
 @page { size: A4; margin: 0; }
 :root{
@@ -113,11 +113,10 @@ code{font-family:var(--mono);font-size:.86em}
 </head>
 <body>
 
-
 <!-- ===================== СТРАНИЦА 1 ===================== -->
 <div class="sheet">
   <header class="masthead">
-    <div class="ear">Выпуск<b class="red">№ 2</b>выходной · 4 полосы</div>
+    <div class="ear">Выпуск<b class="red">№ 3</b>понедельник · 4 полосы</div>
     <div class="title">
       <div class="over">Газета для одного читателя</div>
       <h1>Утренний блок</h1>
@@ -125,98 +124,99 @@ code{font-family:var(--mono);font-size:.86em}
     </div>
     <div class="ear">Финализировано<b>в 7:30</b>по UTC+4</div>
   </header>
-  <div class="dateline"><span>Воскресенье, 29 ноября 2026</span><span>Безопасность · DeFi · Мосты · RWA · ЦФА</span><span>Цена: один кофе</span></div>
-  <div class="weather"><b>Погода на рынке</b>Слабая: по тикеру CoinDesk (время замера не указано) BTC около $59,4 тыс., ETH около $1,65 тыс., оба примерно на 8% ниже уровней 16 ноября (RTTNews). Важнее другая погода: решается, когда выйдет Glamsterdam и сколько живых контрактов он поломает.</div>
+  <div class="dateline"><span>Понедельник, 30 ноября 2026</span><span>Безопасность · DeFi · Мосты · RWA · ЦФА</span><span>Цена: один кофе</span></div>
+  <div class="weather"><b>Погода на рынке</b>Тяжёлая: по тикеру The Block (время замера не указано) BTC около $59,9 тыс., ETH около $1,66 тыс. 25 ноября BTC падал до $57,3 тыс., капитализация рынка опускалась до $2,08 трлн, минимума с сентября 2024. Спотовые биткоин-ETF США в ноябре теряют около $5,39 млрд, это рекорд для месяца. Рынок ждёт ещё одно повышение ставки ФРС.</div>
 
   <article class="lead">
     <div class="kick">Главное за сутки</div>
-    <h2>Glamsterdam может уехать на май 2027: новые цены газа ломают контракты</h2>
-    <div class="deck">Переоценка газа в EIP-8037 и EIP-8038 меняет поведение уже развёрнутого кода, а чинить его приходится десяткам команд.</div>
+    <h2>K3 потеряла $3,43 млн за 7,5 минуты: swap() проверял приход токенов, а не уход залога</h2>
+    <div class="deck">Публичная функция обмена доверяла данным ордера из calldata, а оставленное роутеру разрешение позволило забрать залог обратно.</div>
     <div class="leadgrid">
       <div class="cols2">
-        <p class="dropcap">На созвоне All Core Devs 19 ноября обсуждали, что Glamsterdam может выйти не в январе, а в мае 2027. Причина не в клиентах и не в консенсусе, а в газе: EIP-8037 и EIP-8038 резко дорожают создание состояния (новые слоты, аккаунты, код) и меняют цену записи в уже занятые слоты. В октябре ChainSecurity нашла 13 реальных контрактов, которые из-за этого ведут себя иначе, и тестовый форк на Hoodi, назначенный на 26 октября, пришлось отложить.</p>
-        <p>С тех пор Фонд Ethereum, ChainSecurity и Dedaub связались минимум с 50 затронутыми компаниями. Ноябрьский обзор описывает восемь инвариантов, которые у контрактов перестают выполняться. К середине декабря исправления у трёх проектов с высоким влиянием готовы или ожидаются, у остальных сроки уходят до 10 января.</p>
-        <p>Календарь выглядит так. При нынешней спецификации мейннет возможен уже в середине января 2027. Если решение отложат до января, активация сместится на конец февраля или начало марта, а при правках спецификации на апрель–май. Решения пока нет. Параллельно обсуждают сузить объём следующего форка Hegota, чтобы ускорить работу над постквантовой защитой; клиентские команды пришлют позиции примерно через две недели.</p>
-        <div class="why"><b>Почему это тебе</b>Самая прикладная тема месяца для EVM-аудитора: «чистый» по старым меркам код становится уязвимым из-за смены правил среды. Пора вести в отчётах раздел о зависимости от газа. Механика на второй полосе.</div>
-        <p class="src">Cointelegraph (19–20 ноября), Decrypt (23 октября), ethereum/glamsterdam-gas-invariants, RTTNews, CoinDesk</p>
+        <p class="dropcap">18 ноября из sBOLD-хранилища K3 Capital (ERC-4626 поверх Liquity V2) вывели около 3,43 млн BOLD за 99 транзакций; 99,9% средств ушло примерно за 7,5 минуты. Разбор rekt вышел 25 ноября. Корень в публичной функции swap(): она сравнивала баланс BOLD до и после вызова адаптера с минимумом на выходе (_minOut), но не проверяла, что одобренный залог (WETH) действительно списан, и не обнуляла остаточное разрешение для 1inch Aggregation Router v6.</p>
+        <p>Данные ордера адаптер брал из calldata вызывающего и не сверял, какой токен продаётся. Атакующий подставил фиктивный ERC-20, у которого transferFrom всегда возвращает true, и свой executor, доставлявший ровно минимум в 7 159,16 BOLD. Схема: флеш-займы (10 000 wstETH у Morpho, 5 WETH у Balancer), trove на 9,01 млн BOLD, депозит 9 млн BOLD (72,4% долей), «донат» 4 WETH в хранилище, фиктивный swap(), завышающий цену доли. Погашение долей вернуло 9 010 367,62 BOLD, а второй вызов swap() заставил роутер по старому разрешению забрать те 4 WETH.</p>
+        <p>Прибыль одного раунда около 3 208 BOLD. Защитный лимит ограничивал вывод примерно 7 460 BOLD за раунд, поэтому атака распалась на 99 транзакций.</p>
+        <p>Экономика: около 986 ETH ушло билдерам через MEV-Boost, по данным K3 это больше половины убытка; Bitquery оценивает долю MEV-бота в 56% (около $1,91 млн).</p>
+        <div class="why"><b>Почему это тебе</b>Паттерн для любой функции обмена: проверка «баланс вырос» без проверки «актив ушёл» плюс разрешение, оставленное внешнему роутеру. На аудите каждый approve должен идти в паре с обнулением, а данные ордера из calldata считаться враждебными.</div>
+        <p class="src">rekt.news (K3 Capital, 25 ноября), The Block (25–26 ноября, рынок)</p>
       </div>
       <aside class="side">
         <div class="kick">В графике</div>
-        <h4>Во сколько раз дорожают операции</h4>
-        <img src="chart_gas.svg" alt="Цена операций по газу до и после переоценки">
-        <div class="cap">Замеры EELS на спецификации Amsterdam (репозиторий ethereum/glamsterdam-gas-invariants). Для перевода ETH только state gas. Спецификация может измениться.</div>
+        <h4>От деплоя до заявления Liquity: 1 час 45 минут</h4>
+        <img src="chart_k3.svg" alt="Хронология атаки на K3 Capital">
+        <div class="cap">Хронология 18 ноября 2026 по UTC по разбору rekt.news. Красным момент, когда выведено 99,9% средств.</div>
         <div class="figs">
-          <div><div class="n">13</div><div class="l">реальных контрактов найдено в октябре</div></div>
-          <div><div class="n">50+</div><div class="l">компаний, с которыми связались</div></div>
-          <div><div class="n">сер. янв.</div><div class="l">самый ранний срок мейннета</div></div>
-          <div><div class="n">май 2027</div><div class="l">худший сценарий</div></div>
+          <div><div class="n">$3,43 млн</div><div class="l">выведено из sBOLD-хранилища</div></div>
+          <div><div class="n">99</div><div class="l">транзакций вывода</div></div>
+          <div><div class="n">7,5 мин</div><div class="l">до вывода 99,9% средств</div></div>
+          <div><div class="n">56%</div><div class="l">убытка у MEV-бота, оценка Bitquery</div></div>
         </div>
       </aside>
     </div>
   </article>
 
   <nav class="index">
-    <div><div class="pg">2</div><h4>Безопасность и мосты</h4><p>Три газовых инварианта, которые ломаются после форка. Ключ деплоера Wagyu, кошелёк Ansem. Хроника задержки Glamsterdam.</p></div>
-    <div><div class="pg">3</div><h4>Статьи дня</h4><p>Как ключ деплоера пережил удаление сервера. Как Фонд и ChainSecurity искали сломанные контракты.</p></div>
-    <div><div class="pg">4</div><h4>Токенизация и Россия</h4><p>Securitize и перпы на акции. Рынок RWA $46 млрд. Цифровой рубль на Почте России и офлайн в 2027.</p></div>
-    <div><div class="pg">4</div><h4>Ликбез № 3</h4><p>Подпись ECDSA и её двойник: malleability и ловушки ecrecover.</p></div>
+    <div><div class="pg">2</div><h4>Безопасность и мосты</h4><p>Lighter: повторный nonce выдал ключ. Pots Money, Coldcard, MEV на атаке K3.</p></div>
+    <div><div class="pg">3</div><h4>Статьи дня</h4><p>Грязные биты в Solidity. Кража ключа MPC-кошелька повторными попытками.</p></div>
+    <div><div class="pg">4</div><h4>Токенизация и Россия</h4><p>OKXICE, ЕЦБ и Гонконг. Криптоторги СПБ Биржи с 1 декабря.</p></div>
+    <div><div class="pg">4</div><h4>Ликбез № 4</h4><p>Transient storage (EIP-1153): TSTORE, TLOAD и замки реентранси.</p></div>
   </nav>
   <div class="pageno">— 1 —</div>
 </div>
 
 <!-- ===================== СТРАНИЦА 2 ===================== -->
 <div class="sheet">
-  <div class="folio"><span class="t">Утренний блок</span><span>№ 2 · 29 ноября 2026</span><span>Полоса 2</span></div>
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 3 · 30 ноября 2026</span><span>Полоса 2</span></div>
   <div class="banner"><h2>Безопасность и мосты</h2><span>что сломалось и почему</span></div>
 
   <div class="chartbox">
     <div class="kick">Хроника</div>
-    <h4>Glamsterdam: от Sepolia до возможного мая 2027</h4>
-    <img src="chart_timeline.svg" alt="Хроника задержки Glamsterdam">
-    <div class="cap">Чёрным отмечены свершившиеся события, красным и серым планы и сценарии (по обсуждению All Core Devs 19 ноября; решения нет). Hoodi в середине декабря: по заголовку Cointelegraph от 27 ноября. Источники: Decrypt, Cointelegraph.</div>
+    <h4>Три ноябрьских взлома EVM: потери и корневая причина</h4>
+    <img src="chart_causes.svg" alt="Потери трёх ноябрьских взломов по корневой причине">
+    <div class="cap">Источники: rekt.news, Cointelegraph, Blockonomi. Pots Money: сумма на момент публикации, атака ещё шла. Coldcard ($114,7 млн) не включён: не EVM.</div>
   </div>
 
   <div class="two">
     <section>
       <div class="sechead"><h2>Безопасность контрактов</h2><span class="kick">3 заметки</span></div>
       <div class="item big">
-        <div class="kick">Возврат газа</div>
-        <h3>Флаг, поставленный и снятый в одной транзакции, возвращает 97 920 газа</h3>
-        <p>Запись в нулевой слот теперь стоит 110 020: 2 100 за доступ, 10 000 и 97 920 «газа состояния». Вернёшь слот в ноль в той же транзакции, и 97 920 возвращаются сразу. Под риском замки и флаги, которые ставят и снимают вокруг внешних вызовов. Совет авторов: ненулевое «состояние покоя» или transient storage.</p>
-        <p class="src">ethereum/glamsterdam-gas-invariants</p>
+        <div class="kick">Ключи и подписи</div>
+        <h3>Lighter: повторный nonce раскрыл ключ, ушло $10,39 млн USDC</h3>
+        <p>Код подписи вне официальных SDK переиспользовал секретный nonce: два сообщения, подписанные одним ключом с одним nonce, раскрывают приватный ключ, а подписи были публичны. Ключ не позволял выводить на чужой кошелёк, и атакующий создал публичный пул от имени жертвы, влил в него средства жертвы без выпуска долей и забрал их через свои доли (Lighter считала пул субаккаунтом владельца). Пять ордеров CoW Swap за четыре минуты обменяли 10,36 млн USDC примерно на 5 752 ETH. Около 5 млн USDC вернули пострадавшему трейдеру.</p>
+        <p class="src">rekt.news, 23 ноября</p>
       </div>
       <div class="item">
-        <div class="kick">Недостаток газа</div>
-        <h3>Упавший вызов больше не значит, что упала транзакция</h3>
-        <p>Откатившийся вызов возвращает газ за хранилище, неудачное создание контракта 183 600, а остатка «1/64» теперь может хватить, чтобы записать неудачу. Риск: после внешнего вызова без проверки газа отметить задачу выполненной. Атакующий подбирает газ так, что вызов падает, а запись «готово» остаётся: gas griefing по ChainSecurity. Под ударом релееры и мосты.</p>
-        <p class="src">Decrypt, ethereum/glamsterdam-gas-invariants</p>
+        <div class="kick">Права на чеканку</div>
+        <h3>Pots Money: аккаунт с governance-правами отчеканил 1 млрд IBS</h3>
+        <p>29 ноября на BNB Chain отчеканили 1 млрд токенов IBS при прежнем предложении около 871 тыс. и двумя сделками продали за около $5,71 млн USDT из пула IBS/USDT. Статьи не раскрывают, как аккаунт получил права и какая функция вызвана. Вопрос для аудита: кто и каким ключом может чеканить.</p>
+        <p class="src">Blockonomi, Cointelegraph, 29 ноября</p>
       </div>
       <div class="item">
-        <div class="kick">Стипендия и 7702</div>
-        <h3>transfer, жёсткие резервы газа и делегирование 7702</h3>
-        <p>Стипендия 2 300 у transfer и send больше не позволяет получателю создать слот. Опасны фиксированные резервы, сравниваемые с gasleft(), и nonce, потраченный до вызова, который может упасть. Делегирование EIP-7702 без газа откатывается, но остаётся в блоке, а подписанной авторизацией может воспользоваться кто угодно: открытая инициализация кошелька красный флаг.</p>
-        <p class="src">ethereum/glamsterdam-gas-invariants</p>
+        <div class="kick">Урок для аудитора</div>
+        <h3>Coldcard: слабая генерация seed прожила более пяти лет</h3>
+        <p>По постмортему Coinkite (23 ноября), ошибка заставляла устройства генерировать seed по более слабой схеме. Не менее 15 независимых проверок, включая проверки с ИИ, подтверждали выбор схемы в конфигурации, но не её реальное использование. По Galaxy Research украдено не менее 1 789 BTC (около $114,7 млн). Исправлено 31 июля.</p>
+        <p class="src">Cointelegraph, 24 ноября</p>
       </div>
     </section>
     <section>
       <div class="sechead"><h2>DeFi и мосты</h2><span class="kick">3 заметки</span></div>
       <div class="item big">
-        <div class="kick">Ключи и инфраструктура</div>
-        <h3>Wagyu: около $13 млн из-за ключа деплоера со старого сервера</h3>
-        <p>20 ноября обёрнутый Monero платформы Wagyu, токен XMR1, упал с почти $500 до $0,65. Злоумышленник получил 5,2 млн XMR1 с кошелька деплоера, часть продал на Hyperliquid за USDC и купил около 7 500 ETH (данные Lookonchain). Настоящий XMR не затронут. Это не ошибка контракта, а ключ; разбор на третьей полосе.</p>
-        <p class="src">The Block, 20 ноября</p>
+        <div class="kick">Статистика</div>
+        <h3>Hacken: $1,18 млрд потерь за III квартал, 77% из-за поставщиков</h3>
+        <p>По отчёту Hacken: 107 инцидентов, медианная потеря $670 тыс.; около $906 млн (77%) пришлось на скомпрометированных поставщиков и инструменты разработчиков, непоставленные исправления и подобное. CertiK: в октябре $6,5 млрд по 89 инцидентам, около $3,03 млрд заморожено или возвращено; за 2026 год рекордные $9,2 млрд. Методики разные, напрямую цифры не сравнивать.</p>
+        <p class="src">Cointelegraph (Hacken), ForkLog (CertiK, 31 октября)</p>
       </div>
       <div class="item">
-        <div class="kick">Кошельки</div>
-        <h3>Ansem: $2,57 млн USDC ушли с личных кошельков, механизм не доказан</h3>
-        <p>24 ноября по данным Lookonchain $2,57 млн USDC переведены на адрес в Arbitrum, а креаторская монета The Black Bull упала на 55% до менее $0,02. Ансем отрицает причастность и подозревает взлом аккаунта Bullpen, куда импортировал приватный ключ Solana. Ончейн-аналитик MLM спорит: незадолго до распродажи ранее неактивный кошелёк с меткой «Ансем» профинансировал адрес-получатель. Версий две, доказательств пока нет.</p>
-        <p class="src">The Block, 24 ноября</p>
+        <div class="kick">MEV</div>
+        <h3>K3: билдерам досталась больше половины убытка</h3>
+        <p>Первый копировщик появился в 12:25:23, до первого вывода деплойера (12:25:47), MEV-бот подключился в 12:26:47 и забрал 56% (около $1,91 млн) по оценке Bitquery. По данным K3, около 986 ETH ушло билдерам через MEV-Boost. Публичная уязвимость используется за минуты, а пауза пришла через 40 минут.</p>
+        <p class="src">rekt.news, 25 ноября; Bitquery по rekt.news</p>
       </div>
       <div class="item">
         <div class="kick">Продолжение</div>
-        <h3>Binance: Минюст США просит $1,17 млрд в USDC, Circle может выпустить замену</h3>
-        <p>Только новое по вчерашнему сюжету, по заголовкам The Block: 23 ноября Минюст США добивается изъятия $1,17 млрд в USDC, связанных со взломом, а Circle может выпустить замещающие токены; 18 ноября суд Абу-Даби выдал Binance приказ о заморозке на $6,5 млрд. Тексты не разбирались.</p>
-        <p class="src">The Block</p>
+        <h3>FCA: после взлома Binance Британия готовит жёсткие правила для DeFi</h3>
+        <p>Только новое по прошлым выпускам: по FT и Cointelegraph (26 ноября) FCA планирует требовать авторизацию DeFi-платформ и исполнять розничные ордера на токенизированные акции только на регулируемых площадках. Поводом названо отмывание средств Binance связанными с КНДР хакерами через DeFi, включая THORChain. Финальный гайданс ждут в январе 2027.</p>
+        <p class="src">Cointelegraph, 26 ноября</p>
       </div>
     </section>
   </div>
@@ -224,75 +224,78 @@ code{font-family:var(--mono);font-size:.86em}
 
 <!-- ===================== СТРАНИЦА 3 ===================== -->
 <div class="sheet">
-  <div class="folio"><span class="t">Утренний блок</span><span>№ 2 · 29 ноября 2026</span><span>Полоса 3</span></div>
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 3 · 30 ноября 2026</span><span>Полоса 3</span></div>
   <div class="banner"><h2>Статьи дня</h2><span>две на чашку кофе</span></div>
 
   <div class="two">
     <article class="feat">
-      <div class="kick">Разбор взлома</div>
-      <h3>Ключ, который не удалили вместе с сервером</h3>
-      <div class="by">The Block · 20 ноября 2026 · около $13 млн</div>
-      <p class="dropcap">Wagyu — кросс-чейн платформа обмена и мост. Её обёрнутый Monero, токен XMR1, 20 ноября обвалился с почти $500 до $0,65. Злоумышленник получил 5,2 млн токенов с кошелька деплоера, часть продал на Hyperliquid за USDC и купил около 7 500 ETH. Настоящий XMR остался цел.</p>
+      <div class="kick">Компилятор</div>
+      <h3>Грязные биты в Solidity: один код, два результата</h3>
+      <div class="by">ChainSecurity · 16 октября 2026 · по докладу на DeFi Security Summit</div>
+      <p class="dropcap">Грязные биты — это лишние биты в 256-битном слове за пределами типа значения: у uint8 значимы 8 младших, остальные 248 могут хранить мусор. Документация Solidity просит не опираться на эти нули, но сдвиги, приведения типов и assembly их оставляют.</p>
       <div class="diagram">
-        <svg viewBox="0 0 340 130" font-family="PT Sans Narrow" font-size="10">
-          <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker>
-          <marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A8322A"/></marker></defs>
-          <g fill="#EFEDE6" stroke="#141414">
-            <rect x="4" y="10" width="92" height="38"/><rect x="124" y="10" width="92" height="38"/><rect x="244" y="10" width="92" height="38"/>
-            <rect x="4" y="80" width="92" height="38"/><rect x="124" y="80" width="92" height="38"/>
-          </g>
-          <rect x="244" y="80" width="92" height="38" fill="#141414"/>
-          <g fill="#141414" text-anchor="middle">
-            <text x="50" y="26" font-weight="bold">Ключ деплоера</text><text x="50" y="39" fill="#6B6964">на старом сервере</text>
-            <text x="170" y="26" font-weight="bold">Сервер удалён</text><text x="170" y="39" fill="#6B6964">логи и файлы остались</text>
-            <text x="290" y="26" font-weight="bold">Взлом хостера</text><text x="290" y="39" fill="#6B6964">1984.hosting</text>
-            <text x="50" y="96" font-weight="bold">Кошелёк деплоера</text><text x="50" y="109" fill="#6B6964">5,2 млн XMR1</text>
-            <text x="170" y="96" font-weight="bold">Hyperliquid</text><text x="170" y="109" fill="#6B6964">продажа за USDC</text>
-          </g>
-          <g fill="#EFEDE6" text-anchor="middle"><text x="290" y="96" font-weight="bold">≈ 7 500 ETH</text><text x="290" y="109">у атакующего</text></g>
-          <g stroke="#141414" fill="none" stroke-width="1.1">
-            <path d="M96,29 L122,29" marker-end="url(#a)"/><path d="M216,29 L242,29" marker-end="url(#a)"/>
-            <path d="M290,48 C290,64 50,62 50,78" stroke="#A8322A" stroke-width="2" marker-end="url(#r)"/>
-            <path d="M96,99 L122,99" marker-end="url(#a)"/><path d="M216,99 L242,99" marker-end="url(#a)"/>
-          </g>
+        <svg viewBox="0 0 340 120" font-family="PT Sans Narrow" font-size="10">
+          <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker></defs>
+          <rect x="4" y="8" width="332" height="26" fill="#EFEDE6" stroke="#141414"/>
+          <text x="170" y="25" text-anchor="middle" font-weight="bold">uint8 y = 0x80; y = y &lt;&lt; 1;   z := add(x, y) в assembly (x = 1)</text>
+          <rect x="4" y="60" width="160" height="40" fill="#EFEDE6" stroke="#141414"/>
+          <rect x="176" y="60" width="160" height="40" fill="#141414"/>
+          <g text-anchor="middle"><text x="84" y="76" font-weight="bold">legacy (forge по умолчанию)</text><text x="84" y="90" fill="#A8322A" font-weight="bold">в слове остался 0x100, z = 257</text>
+          <text x="256" y="76" fill="#EFEDE6" font-weight="bold">via-IR</text><text x="256" y="90" fill="#EFEDE6">слово очищено, z = 1</text></g>
+          <path d="M84,34 L84,58" stroke="#141414" marker-end="url(#a)"/><path d="M256,34 L256,58" stroke="#141414" marker-end="url(#a)"/>
         </svg>
-        <div class="cap">Цепочка по версии основателя Wagyu; независимо она не подтверждена. Красным путь от взлома хостера к опустошению кошелька.</div>
+        <div class="cap">Solidity «видит» y = 0 в обоих случаях; разница проявляется только в assembly.</div>
       </div>
-      <p>Основатель объясняет так: ключ деплоера хранился на старом сервере у исландского хостера 1984.hosting. Сам сервер он удалил, но логи и файлы остались, а затем взломали хостера. Это его слова. Исландские СМИ подтверждают, что 1984 приостановил услуги после кибератаки, но не доступ к ключу.</p>
-      <p>В материале этот случай не описан как ошибка контракта. Токен работал как задумано: проблема в том, что у одного адреса были права, а ключ к нему жил вне контроля. Wagyu приостановила сервис и собирается перезапуститься позже; основатель лично пообещал возместить потери.</p>
-      <div class="why"><b>Что взять себе</b>Для каждого адреса с правами (деплоер, mint, upgrade, владелец токена) спрашивать не только «кто», но и «где лежал ключ, чистилась ли старая инфраструктура, что будет, если ключ уйдёт сегодня». Если один ключ способен вывести весь токен, это центральная точка отказа и она стоит отдельной строки в отчёте.</div>
-      <div class="read">Читать: theblock.co/news/defi/2026-11-20-wagyus-xmr1-wrapped-monero-plunges-99-after-13-million-hack-founder-promises-refunds-444747</div>
+      <p>Опасность требует пары «источник и приёмник». Источники: приведения типов, сдвиги, ~ и unchecked в legacy, calldataload, sload упакованного слота и mload в assembly. Приёмники: сравнения, div/shr, keccak256 (ключи мэппингов), индексы, sstore (грязь перетекает в соседнее поле) и calldata для другого контракта.</p>
+      <p>Кейс с Uniswap V2: адрес пары через address(uint160(uint256(keccak256(...)))) остаётся грязным в legacy, и старая SafeTransferLib из Solmate копирует его в calldata без маски. Токены с декодером ABI v1 маскируют адрес и работают, а с декодером v2 (UNI, COMP, FRAX) вызов откатывается. В TickBitmap V3 грязный bitPos делает shl(bitPos, 1) нулём: revert нет, а состояние тихо неверно. Для int24 маска and(tick, 0xffffff) даёт 16 777 116 вместо −100, нужен signextend(2, tick).</p>
+      
+      <p>Рекомендации: очищать узкие значения «на обеих дверях» (при входе и выходе из assembly), фаззить с грязными битами (Brutalizer из Solady), тестировать с теми же настройками компилятора, что в проде, и делать форк-тесты. Шпаргалка: address — shr(96, shl(96, a)); bool — iszero(iszero(b)).</p>
+      <div class="why"><b>Что взять себе</b>Составить список assembly-блоков с чтением упакованных данных или calldata, прогнать тесты в обоих пайплайнах, найти старые копии вроде SafeTransferLib.</div>
+      <div class="read">Читать: chainsecurity.com/blog/dirty-bits-in-solidity</div>
     </article>
 
     <article class="feat">
-      <div class="kick">Процесс</div>
-      <h3>Как искали сломанные контракты перед форком Ethereum</h3>
-      <div class="by">Ethereum Foundation, ChainSecurity · Decrypt, 23 окт. · Cointelegraph, 19 нояб. 2026</div>
-      <p class="dropcap">Когда 22 октября ChainSecurity объявила, что форк Glamsterdam на Hoodi откладывается из-за последствий для безопасности, у неё уже было 13 реальных примеров, и она шла по ответственному раскрытию с каждым затронутым проектом. Операторам узлов велели откатиться на прежний релиз или ждать клиентов, которые отменяют форк.</p>
-      <p>Дальше работа стала похожа на аудит всей экосистемы. Авторы репозитория glamsterdam-gas-invariants просканировали контракты из Sourcify, сформулировали восемь инвариантов «для аудиторов» и разослали их затронутым командам; по сообщению Cointelegraph, связались минимум с 50 компаниями. Находки просят отправлять на почту glamsterdam@ethereum.org, а не в публичные задачи.</p>
-      <div class="pull">Чаще всего ломается не логика, а допущение о цене газа.</div>
-      <p>Рекомендации в README практичные. Запустить ИИ-агента по файлу AGENTS.md из репозитория поверх своего кода и проверить каждый инвариант. Найти все места, где код и внешние сервисы предполагают цену газа, и оценить газ по путям с запасом. Сделать лимиты газа настраиваемыми. В отчёте разделять «проверено» и «выведено». Большинство находок пока касается жёстко заданных цен и стипендии 2 300.</p>
-      <p>Сдвиг на май во многом вопрос, успеют ли команды: у трёх проектов с высоким влиянием фиксы к середине декабря, у остальных до 10 января.</p>
-      <div class="why"><b>Что взять себе</b>Добавить в чек-лист «газовый» раздел: жёсткие числа газа, gasleft() до и после вызова, transfer/send, пометка «выполнено» после неудачного вызова. И прогонять тесты на сборках с правилами Glamsterdam, как только их поддержит инструментарий.</div>
-      <div class="read">Читать: github.com/ethereum/glamsterdam-gas-invariants</div>
+      <div class="kick">Криптография</div>
+      <h3>«Повторите попытку»: как украсть ключ MPC-кошелька, наблюдая за ошибками</h3>
+      <div class="by">ChainSecurity · 21 октября 2026 · кошельки с ECDSA, включая Vultisig</div>
+      <p class="dropcap">Летом ChainSecurity нашла критические проблемы в нескольких MPC-кошельках для ECDSA, среди них Vultisig, который, по тексту, защищает более 500 млн USD. Vultisig исправил код и разрешил опубликовать описание; авторы исправления не проверяли.</p>
+      <p>Устройства держат доли секретного ключа, а для ускорения подписи у каждого есть дополнительный «seed», такой же чувствительный, как доля. Атака называется selective abort: злоумышленник, скомпрометировавший одно устройство, шлёт специально составленные сообщения в ходе подписания и смотрит, вернёт ли вторая сторона ошибку. Ответ зависит от конкретного бита её seed.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 340 100" font-family="PT Sans Narrow" font-size="10">
+          <defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker><marker id="rr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A8322A"/></marker></defs>
+          <rect x="4" y="10" width="96" height="38" fill="#141414"/><rect x="244" y="10" width="92" height="38" fill="#EFEDE6" stroke="#141414"/><rect x="124" y="10" width="96" height="38" fill="#EFEDE6" stroke="#141414"/>
+          <g text-anchor="middle"><text x="52" y="26" fill="#EFEDE6" font-weight="bold">Атакующий</text><text x="52" y="39" fill="#EFEDE6">взял одно устройство</text>
+          <text x="172" y="26" font-weight="bold">Запрос подписи</text><text x="172" y="39" fill="#6B6964">особые сообщения</text>
+          <text x="290" y="26" font-weight="bold">Вторая сторона</text><text x="290" y="39" fill="#6B6964">ошибка или нет</text></g>
+          <path d="M100,29 L122,29" stroke="#141414" marker-end="url(#b)"/><path d="M220,29 L242,29" stroke="#141414" marker-end="url(#b)"/>
+          <rect x="4" y="64" width="332" height="30" fill="#EFEDE6" stroke="#A8322A"/>
+          <text x="170" y="83" text-anchor="middle" fill="#A8322A" font-weight="bold">Ошибка зависит от бита seed → повтор → seed → доля → ключ</text>
+          <path d="M290,48 C290,58 200,56 170,62" stroke="#A8322A" fill="none" stroke-dasharray="3 2" marker-end="url(#rr)"/>
+        </svg>
+        <div class="cap">Каждая повторная попытка выдаёт по одному биту.</div>
+      </div>
+      <p>Повторяя запросы, атакующий восстанавливает seed по биту, затем долю ключа и приватный ключ, после чего подписывает любые транзакции. Корень проблемы в интеграции, а не в ядре: библиотека рассчитывает, что критическая ошибка возникает только при атаке, и требует прекратить подписание до ротации seed, но сама этого не обеспечивает. Она лишь возвращает ошибку «abort protocol and ban party». В Vultisig приложение перехватывало её, показывало безобидный текст, и подписание можно было повторять.</p>
+      
+      <div class="why"><b>Что взять себе</b>Для любой схемы с порогом подписей и «ошибкой по протоколу» выяснять, кто обязан реагировать на ошибку и что произойдёт, если приложение её проглотит. Искать сигналы, которые библиотека считает фатальными, и повторяемые запросы без счётчика.</div>
+      <div class="read">Читать: chainsecurity.com/blog/please-try-again-stealing-keys-from-mpc-wallets-via-selective-abort-attacks</div>
     </article>
   </div>
   <footer class="foot" style="grid-template-columns:1fr">
     <div>
       <h4>Источники выпуска</h4>
       <ul class="srcs">
-        <li><b>Рынок:</b> coindesk.com (тикер); rttnews.com/3715117 (16 ноября)</li>
-        <li><b>Задержка Glamsterdam:</b> cointelegraph.com/news/ethereum-glamsterdam-could-slip-to-may-2027</li>
-        <li><b>Hoodi отложен:</b> decrypt.co/381681 (23 октября)</li>
-        <li><b>Инварианты газа:</b> github.com/ethereum/glamsterdam-gas-invariants</li>
-        <li><b>Wagyu XMR1:</b> theblock.co/news/defi/2026-11-20 (444747)</li>
-        <li><b>Ansem:</b> theblock.co/news/defi/2026-11-24 (445705)</li>
-        <li><b>Binance, Минюст, Абу-Даби:</b> theblock.co/tag/exploits (заголовки)</li>
-        <li><b>Securitize, CFTC, Grvt:</b> coindesk.com/tag/real-world-assets</li>
-        <li><b>Рынок RWA:</b> kucoin.com/blog (Token Terminal, 25 октября)</li>
-        <li><b>Почта России:</b> www1.ru/news/2026/11/16</li>
-        <li><b>Офлайн-рубль:</b> expert.ru/news (18 ноября)</li>
-        <li><b>ЦФА:</b> свежих новостей за сутки не найдено, в выпуск не включены</li>
+        <li><b>Рынок:</b> theblock.co/news/markets (25–26 ноября, тикер), spot-ETF 446814</li>
+        <li><b>K3 Capital:</b> rekt.news/k3-capital-rekt (25 ноября)</li>
+        <li><b>Lighter:</b> rekt.news/lighter-rekt (23 ноября)</li>
+        <li><b>Pots Money:</b> blockonomi.com (29 ноября); cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain</li>
+        <li><b>Coldcard:</b> cointelegraph.com/news/coldcard-how-security-reviews-missed-bitcoin-wallet-flaw-years</li>
+        <li><b>Hacken, FCA:</b> cointelegraph.com/news/uk-fca-defi-regulation-binance-hack</li>
+        <li><b>CertiK:</b> forklog.com (31 октября)</li>
+        <li><b>Dirty bits, MPC:</b> chainsecurity.com/blog (16 и 21 октября)</li>
+        <li><b>OKXICE:</b> cointelegraph.com/news/okxice-launch-113-tokenized-assets-objections</li>
+        <li><b>ЕЦБ, Гонконг:</b> cointelegraph.com/news (23 и 25 ноября)</li>
+        <li><b>СПБ Биржа:</b> interfax.ru/business/1131944; vedomosti.ru (27 ноября)</li>
+        <li><b>НДС на USDT:</b> bits.media (27 ноября)</li>
       </ul>
     </div>
   </footer>
@@ -300,81 +303,74 @@ code{font-family:var(--mono);font-size:.86em}
 
 <!-- ===================== СТРАНИЦА 4 ===================== -->
 <div class="sheet">
-  <div class="folio"><span class="t">Утренний блок</span><span>№ 2 · 29 ноября 2026</span><span>Полоса 4</span></div>
+  <div class="folio"><span class="t">Утренний блок</span><span>№ 3 · 30 ноября 2026</span><span>Полоса 4</span></div>
   <div class="banner"><h2>Токенизация и Россия</h2><span>реальные активы и родной регулятор</span></div>
 
   <div class="two">
     <section>
       <div class="sechead"><h2>RWA и токенизация</h2><span class="kick">2 заметки</span></div>
       <div class="item">
-        <div class="kick">Брокеры и перпы</div>
-        <h3>Securitize купила River One и запустила выкуп акций на $50 млн</h3>
-        <p>9 ноября Securitize объявила о покупке River One и выкупе акций на $50 млн; выручка за квартал выросла на 13%, бумаги SECZ прибавили около 10% после закрытия. 3 ноября CFTC под руководством Майкла Селига допустила на площадки США бессрочные фьючерсы на акции. Для аудитора: оракул и расписание биржи важны не меньше кода.</p>
-        <p class="src">CoinDesk</p>
+        <div class="kick">Биржи</div>
+        <h3>OKXICE запустила 113 токенизированных активов вопреки возражениям эмитентов</h3>
+        <p>23 ноября совместное предприятие OKX и ICE запустило круглосуточную площадку с 113 токенизированными акциями, ETF и другими биржевыми продуктами. До запуска 67 компаний, включая Meta, Tesla и Netflix, возражали против торговли своими токенизированными акциями здесь. Доступ ограничен подтверждёнными клиентами OKX Inc. в США, площадка работает по Innovation Exemption SEC.</p>
+        <p class="src">Cointelegraph, 23 ноября</p>
       </div>
       <div class="item">
-        <div class="kick">Масштаб</div>
-        <h3>Рынок токенизированных активов: $46,3 млрд, из них $21,8 млрд на Ethereum</h3>
-        <p>По данным Token Terminal на 25 октября, рынок без стейблкоинов вырос с $38,8 млрд в середине сентября до $46,3 млрд. Далее BNB Chain ($6,1 млрд). По rwa.xyz цифра ниже, около $39 млрд: оценки расходятся.</p>
-        <p class="src">KuCoin (данные Token Terminal), CoinDesk</p>
+        <div class="kick">Регуляторы</div>
+        <h3>ЕЦБ примет токенизированные бумаги в залог с июня 2027, Гонконг запустил платформу долга</h3>
+        <p>23 ноября ЕЦБ одобрил: банки смогут закладывать в Евросистему токенизированные бумаги, выпущенные на платформах по пилотному режиму DLT ЕС, с июня 2027. 25 ноября HKMA запустил CMU Digital Asset Platform: токенизированный долг, круглосуточные расчёты в нескольких валютах, поставка против оплаты в цепочке.</p>
+        <p class="src">Cointelegraph, 23 и 25 ноября</p>
       </div>
     </section>
     <section>
       <div class="sechead"><h2>Россия: ЦФА и рубль</h2><span class="kick">2 заметки</span></div>
       <div class="item">
-        <div class="kick">Цифровой рубль</div>
-        <h3>Почта России принимает цифровые рубли во всех отделениях</h3>
-        <p>С 16 ноября за отправку посылок и другие услуги Почты можно платить цифровыми рублями: через QR-код в банковском приложении. Технологию сделали «Почтатех» и ВТБ на платформе Банка России. Нужен кошелёк, открытый через банк и пополненный; для физлиц без комиссии.</p>
-        <p class="src">Www1.ru, 16 ноября</p>
+        <div class="kick">Крипторынок</div>
+        <h3>СПБ Биржа откроет торги криптой с 1 декабря и стала депозитарием</h3>
+        <p>27 ноября ЦБ внёс СПБ Биржу в реестр цифровых депозитариев, она одиннадцатая (раньше ВТБ, Сбербанк, «Волтари», «Атомайз» и другие). Торги стартуют 1 декабря с 09:00 до 16:00, расчёты в рублях в день сделки, на старте BTC, ETH и USDT в парах с рублём; TRX и USDC только для квалифицированных, срок позже.</p>
+        <p class="src">Ведомости, Интерфакс, 27 ноября</p>
       </div>
       <div class="item">
-        <div class="kick">Планы ЦБ</div>
-        <h3>Офлайн-платежи цифровым рублём: тест осенью 2027 года</h3>
-        <p>18 ноября ЦБ сообщил, что тестирование офлайн-платежей запланировано на осень 2027 года: участники пилота откроют в банковском приложении отдельный офлайн-кошелёк и смогут платить без связи. В 2027 году ЦБ ждёт и смарт-контракты: автоперевод между счётом компании и кошельком, сбор пожертвований с отслеживанием получателей.</p>
-        <p class="src">Expert.ru</p>
+        <div class="kick">Налоги</div>
+        <h3>НДС 22% на USDT может вытолкнуть инвесторов с рынка</h3>
+        <p>По словам исполнительного директора РАКИБ Александра Бражникова, НДС на каждую сделку с USDT ухудшит ликвидность. BTC и ETH НДС не облагаются, с них платят налог на прибыль. В Госдуме ждёт второго чтения законопроект об освобождении части операций; Минфин продвигает удвоение штрафов за нелегальный оборот с 1 до 2 млн рублей.</p>
+        <p class="src">Bits.media, 27 ноября</p>
       </div>
     </section>
   </div>
 
   <section class="likbez">
     <div class="top">
-      <div><div class="kick">Ликбез · одна вещь в день</div><h2>Подпись ECDSA и её двойник: что делает ecrecover</h2></div>
-      <div class="src">№ 3 · подписи · 5 минут</div>
+      <div><div class="kick">Ликбез · одна вещь в день</div><h2>Transient storage: TSTORE и TLOAD живут одну транзакцию</h2></div>
+      <div class="src">№ 4 · EVM · 5 минут</div>
     </div>
     <div class="cols3">
-      <p>Подпись ECDSA — пара чисел (r, s) и бит восстановления v. Контракт вызывает <code>ecrecover(hash, v, r, s)</code> и получает адрес подписанта. У кривой secp256k1 есть порядок группы n, и если (r, s) валидна, то валидна и (r, n − s) с обратным v. Подписант тот же, байты другие.</p>
-      <p>Это malleability: два набора байтов подтверждают одно сообщение. Опасно, если подпись служит идентификатором, например <code>keccak256(signature)</code> в «использованных»: двойник пройдёт как новая. Защита: «низкий» s (EIP-2) и повтор по хешу сообщения и nonce.</p>
-<pre>uint256 constant HALF_N =
-  0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-  5D576E7357A4501DDFE92F46681B20A0;
-
-require(uint256(s) &lt;= HALF_N);
-require(v == 27 || v == 28);
-address a = ecrecover(h, v, r, s);
-require(a != address(0));
-require(a == signer);
-// повтор: used[h], не used[sig]</pre>
+      <p>EIP-1153 (форк Cancun) добавил два опкода: <code>TSTORE</code> и <code>TLOAD</code>. Это хранилище по слотам, как обычное, но сбрасывается в нуль в конце транзакции. Оба стоят по 100 газа.</p>
+      <p>Слот видят все вызовы внутри транзакции. Откат вызова отменяет записи этого фрейма. Delegatecall пишет в transient-хранилище вызывающего. С Solidity 0.8.28 есть ключевое слово <code>transient</code>.</p>
+<pre>modifier nonReentrant() {
+  assembly {
+    if tload(0) { revert(0, 0) }
+    tstore(0, 1)
+  }
+  _;
+  assembly { tstore(0, 0) }
+}</pre>
       <div class="diagram" style="break-inside:avoid">
-        <svg viewBox="0 0 200 150" font-family="PT Sans Narrow" font-size="9">
-          <defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#141414"/></marker>
-          <marker id="rr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#A8322A"/></marker></defs>
-          <rect x="4" y="8" width="80" height="30" fill="none" stroke="#141414"/><text x="44" y="21" text-anchor="middle" font-weight="bold">Подпись A</text><text x="44" y="32" text-anchor="middle" font-size="8">(r, s, v)</text>
-          <rect x="4" y="52" width="80" height="30" fill="none" stroke="#141414"/><text x="44" y="65" text-anchor="middle" font-weight="bold">Подпись B</text><text x="44" y="76" text-anchor="middle" font-size="8">(r, n − s, v')</text>
-          <rect x="116" y="26" width="80" height="38" fill="#141414"/><text x="156" y="42" fill="#EFEDE6" text-anchor="middle" font-weight="bold">ecrecover</text><text x="156" y="55" fill="#EFEDE6" text-anchor="middle" font-size="8">один адрес</text>
-          <path d="M84,23 L114,38" stroke="#141414" marker-end="url(#b)"/><path d="M84,67 L114,52" stroke="#141414" marker-end="url(#b)"/>
-          <rect x="4" y="104" width="192" height="38" fill="#EFEDE6" stroke="#A8322A"/>
-          <text x="100" y="118" text-anchor="middle" fill="#A8322A" font-weight="bold">id = keccak256(подпись)</text>
-          <text x="100" y="131" text-anchor="middle" font-size="8" fill="#A8322A">у A и B разные id → повтор пройдёт</text>
-          <path d="M44,82 L44,102" stroke="#A8322A" stroke-dasharray="3 2" marker-end="url(#rr)"/>
+        <svg viewBox="0 0 200 120" font-family="PT Sans Narrow" font-size="9">
+          <g fill="none" stroke="#141414"><rect x="64" y="8" width="132" height="22"/><rect x="64" y="46" width="132" height="22"/><rect x="64" y="84" width="132" height="22"/></g>
+          <rect x="64" y="8" width="132" height="22" fill="#141414"/><rect x="64" y="46" width="70" height="22" fill="#A8322A"/><rect x="64" y="84" width="22" height="22" fill="#8C8A84"/>
+          <g fill="#141414"><text x="2" y="23">storage</text><text x="2" y="61">transient</text><text x="2" y="99">memory</text></g>
+          <g fill="#EFEDE6" font-size="8"><text x="68" y="22">навсегда</text></g>
+          <g fill="#EFEDE6" font-size="8"><text x="68" y="60">до конца транзакции</text></g>
+          <g fill="#141414" font-size="8"><text x="90" y="99">один вызов</text></g>
         </svg>
-        <div class="cap">Адрес один, а id по байтам разный.</div>
+        
       </div>
       <h4>Что проверять на аудите</h4>
       <ol>
-        <li>Ограничен ли s нижней половиной диапазона, проверен ли v.</li>
-        <li>Обработан ли возврат <code>address(0)</code> и сравнивается ли результат с ненулевым подписантом.</li>
-        <li>От чего считается признак «уже использовано»: от сообщения и nonce, а не от байт подписи.</li>
-        <li>Есть ли в хеше домен EIP-712 (chainId, verifyingContract), иначе подпись переиграют на другой цепочке или контракте.</li>
+        <li>Сбрасывается ли замок на всех путях выхода: незакрытый замок виден следующему вызову в той же транзакции.</li>
+        <li>Композиция: multicall, агрегаторы и батчи в одной транзакции не должны упираться в замок, который не снят после первого входа.</li>
+        <li>Delegatecall и прокси: слоты логики и прокси делят одно transient-хранилище, нужны разные слоты.</li>
       </ol>
     </div>
   </section>
@@ -383,7 +379,8 @@ require(a == signer);
     <div>
       <h4>Ранее в «Ликбезе»</h4>
       <ul>
-        <li><b>№ 3</b> · Подпись ECDSA и её двойник: malleability и ecrecover (сегодня)</li>
+        <li><b>№ 4</b> · Transient storage: TSTORE, TLOAD и замки реентранси (сегодня)</li>
+        <li><b>№ 3</b> · Подпись ECDSA и её двойник: malleability и ecrecover</li>
         <li><b>№ 2</b> · Проверка сообщений и replay в мостах</li>
         <li><b>№ 1</b> · EIP-1967: слоты прокси и апгрейды</li>
       </ul>
