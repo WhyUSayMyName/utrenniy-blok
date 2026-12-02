@@ -3,5 +3,6 @@
  "Проверка сообщений и replay-защита в кросс-чейн мостах",
  "Подпись ECDSA и её двойник: malleability и ловушки ecrecover",
  "Transient storage (EIP-1153): TSTORE, TLOAD и замки реентранси",
- "Optimistic rollup: почему вывод занимает неделю"
+ "Optimistic rollup: почему вывод занимает неделю",
+ "ERC-4626: атака инфляции доли и виртуальные доли"
 ]
